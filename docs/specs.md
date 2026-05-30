@@ -19,6 +19,10 @@ Construir um marketplace completo (tipo MercadoLivre, Shopee, AliExpress) com ba
 
 ## Desafios Técnicos
 
+### 0. Diagramas de arquitetura em Mermaid
+
+Antes de iniciar a codificação, já realizar a criação de diagramas utilizando Mermaid.
+
 ### 1. Multilevel Caching (Redis + Local)
 
 Produtos mais acessados devem servir de cache local (Caffeine) sem bater no Redis. Cache distribuído com Redis para consistência entre instâncias. Invalidação em cascata quando estoque ou preço muda. Proteção contra cache stampede no cálculo de frete e página de produto. Estratégias de cache-aside para leitura e write-through (ou write-behind) para atualizações de catálogo.
@@ -75,6 +79,10 @@ Marketplace recebe o dinheiro, mas parte é do vendedor. Como repassar o valor c
 
 Em 5 minutos o tráfego sobe 20x. O banco de dados não aguenta tantas conexões. Cache não adianta se for a primeira vez que alguém acessa a página de oferta relâmpago. Como garantir que o site não caia? O que derrubar primeiro se precisar escolher? É aceitável mostrar estoque desatualizado por alguns segundos? E se o preço aparecer errado por causa de cache sujo?
 
+### 15. Spec-Driven Development
+
+Para aumentar a produtividade na codificação, irei utilizar spec-driven development para ter mais tempo para focar em arquitetura e construção do MVP.
+
 ---
 
 ## Stack Sugerida
@@ -83,7 +91,7 @@ Em 5 minutos o tráfego sobe 20x. O banco de dados não aguenta tantas conexões
 | -------------- | --------------------------------------------------- |
 | Backend        | Java 21+, Spring Boot 3, Spring Data JPA            |
 | Frontend       | React 18+ com Vite, TypeScript                      |
-| Database       | PostgreSQL (relacional)                             |
+| Database       | PostgreSQL                                          |
 | Cache          | Redis + Caffeine (L1/L2)                            |
 | Search         | Elasticsearch / OpenSearch                          |
 | Monitoramento  | Prometheus + Grafana, Jaeger/Tempo                  |
